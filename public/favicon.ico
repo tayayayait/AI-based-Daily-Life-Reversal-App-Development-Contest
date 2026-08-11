@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded Box Background -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)"/>
+  
+  <!-- Refrigerator Body -->
+  <rect x="18" y="12" width="28" height="40" rx="4" fill="#FFFFFF"/>
+  <line x1="18" y1="26" x2="46" y2="26" stroke="#E5E7EB" stroke-width="2"/>
+  
+  <!-- Handles -->
+  <rect x="22" y="18" width="2" height="5" rx="1" fill="#9CA3AF"/>
+  <rect x="22" y="32" width="2" height="8" rx="1" fill="#9CA3AF"/>
+  
+  <!-- AI Sparkle Star -->
+  <path d="M44 10L45.5 14.5L50 16L45.5 17.5L44 22L42.5 17.5L38 16L42.5 14.5Z" fill="url(#starGrad)"/>
+</svg>

@@ -1,0 +1,192 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * AI 스마트 냉장고 & 레시피 코치 — 디자인 토큰
+ * 상세서 5장(비주얼 디자인 시스템) / 6장(디자인 토큰 구현 기준) 기준.
+ * 다크 모드는 MVP 범위 제외.
+ */
+
+@theme inline {
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR",
+    sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-placeholder: var(--placeholder);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-softer: var(--primary-softer);
+  --color-primary-deco: var(--primary-deco);
+
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--primary-foreground);
+  --color-accent: var(--primary-softer);
+  --color-accent-foreground: var(--primary-strong);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+
+  --color-content-max: 1440px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(23, 34, 27, 0.08);
+  --shadow-2: 0 8px 24px rgba(23, 34, 27, 0.12);
+  --shadow-3: 0 20px 48px rgba(23, 34, 27, 0.18);
+
+  --spacing: 4px;
+}
+
+:root {
+  --background: #f7faf8;     /* neutral-25 */
+  --surface: #ffffff;         /* neutral-0 */
+  --foreground: #17221b;      /* neutral-900 */
+  --muted-foreground: #4b5f53; /* neutral-700 */
+  --placeholder: #66756b;     /* neutral-500 */
+  --muted: #f1f5f2;           /* neutral-50 */
+  --subtle: #e7eee9;          /* neutral-100 */
+  --border: #d7e2da;          /* neutral-200 */
+
+  --primary: #15803d;         /* primary-600 */
+  --primary-strong: #166534;  /* primary-700 */
+  --primary-foreground: #ffffff;
+  --primary-soft: #d1fadf;    /* primary-100 */
+  --primary-softer: #ecfdf3;  /* primary-50 */
+  --primary-deco: #22c55e;    /* primary-500 */
+
+  --info: #175cd3;
+  --info-bg: #eff8ff;
+  --success: #137a3a;
+  --success-bg: #ecfdf3;
+  --warning: #9a5b00;
+  --warning-bg: #fffaeb;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+
+  --focus-ring: 0 0 0 3px rgba(21, 128, 61, 0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 32px;
+    }
+    h2 {
+      font-size: 24px;
+    }
+    h3 {
+      font-size: 20px;
+    }
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: 4px;
+  }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility text-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@utility text-caption {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@utility text-micro {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@utility surface-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+@utility tap-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
